@@ -1,0 +1,74 @@
+-- =====================================================
+-- PROJETO: DASHBOARD DE VENDAS - POWER BI + SQL
+-- OBJETIVO: Limpeza e análise dos dados de vendas
+-- =====================================================
+
+-- 1. Criação da tabela tratada
+
+CREATE TABLE sales_clean AS
+SELECT
+row_id,
+order_id,
+
+```
+TO_DATE(order_date, 'DD/MM/YYYY') AS order_date,
+TO_DATE(ship_date, 'DD/MM/YYYY') AS ship_date,
+
+ship_mode,
+customer_id,
+customer_name,
+segment,
+country,
+city,
+state,
+postal_code,
+region,
+product_id,
+category,
+sub_category,
+product_name,
+
+CAST(sales AS NUMERIC) AS sales
+```
+
+FROM sales;
+
+-- 2. Verificação dos tipos de dados
+
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'sales_clean';
+
+-- 3. Faturamento total
+
+SELECT
+SUM(sales) AS total_sales
+FROM sales_clean;
+
+-- 4. Vendas por categoria
+
+SELECT
+category,
+SUM(sales) AS total_sales
+FROM sales_clean
+GROUP BY category
+ORDER BY total_sales DESC;
+
+-- 5. Top 10 produtos por faturamento
+
+SELECT
+product_name,
+SUM(sales) AS total_sales
+FROM sales_clean
+GROUP BY product_name
+ORDER BY total_sales DESC
+LIMIT 10;
+
+-- 6. Evolução das vendas por mês
+
+SELECT
+EXTRACT(MONTH FROM order_date) AS month_sale,
+SUM(sales) AS total_sales
+FROM sales_clean
+GROUP BY month_sale
+ORDER BY month_sale;

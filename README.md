@@ -1,5 +1,7 @@
 # 📊 Análise de Vendas - Superstore
 
+<img width="1314" height="741" alt="image" src="https://github.com/user-attachments/assets/5f603710-ce58-444f-8ae3-31532a93ef2a" />
+
 ## 📌 Sobre o Projeto
 
 Este projeto foi desenvolvido com o objetivo de analisar o desempenho de vendas da base de dados Superstore utilizando SQL e Power BI.
